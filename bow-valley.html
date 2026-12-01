@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e1a">
+  <meta name="description" content="Preparing historical generation and external solar data for a model that could support community investment decisions.">
+  <title>Solar energy forecasting | Osaretin Ogbebor</title>
+  <link rel="stylesheet" href="assets/portfolio/site.css?v=4">
+  <link rel="stylesheet" href="assets/portfolio/editorial.css">
+  <script src="assets/portfolio/waves.js" defer></script>
+</head>
+<body>
+  <canvas class="ambient-waves" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="index.html" aria-label="Osaretin Ogbebor, home"><span class="monogram" aria-hidden="true">OO</span><span>Osaretin Ogbebor</span></a>
+      <nav aria-label="Main navigation"><a href="index.html#featured-projects" aria-current="page">Projects</a><a href="about.html">About</a><a href="about.html#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <button class="motion-control" type="button" hidden>Pause motion</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section class="case-banner"><div class="shell">
+      <a class="back-link" href="index.html#featured-projects">Featured projects</a>
+      <p class="eyebrow">Work-integrated capstone · 2026</p><h1>Solar energy forecasting</h1><p class="case-lede">Preparing historical generation and external solar data for a model that could support community investment decisions.</p>
+      <dl class="case-meta"><div><dt>My role</dt><dd>Data sourcing, exploratory analysis, feature engineering</dd></div><div><dt>Decision</dt><dd>Which external records are suitable for modelling?</dd></div><div><dt>Output</dt><dd>Standardized inputs and a team dashboard</dd></div></dl>
+    </div></section>
+    <div class="shell case-body">
+      <section class="story-section"><h2>What the client needed</h2>
+      <p>The client wanted to estimate how much electricity proposed solar projects could generate so they could assess investment feasibility. We narrowed the model target to electricity generation in kWh. The financial model can then combine that estimate with assumptions about costs and revenue. The available performance reports needed to be standardized and supplemented for forecasting.</p>
+      <p>I chose the external data source. I used the public <a href="https://www.osti.gov/biblio/1846021">PVDAQ archive</a> to find candidate systems and checked their reporting intervals, date coverage, and whether the measurements represented energy or power. I explored the records, reconciled them into consistent tables, and engineered features for modelling.</p></section>
+      <section class="story-section" id="before-after"><h2>Before and after standardization</h2>
+      <p>The performance reports laid months out across columns. I reshaped the data so a row represented a site and reporting month, with energy in kWh and reporting notes kept separately.</p>
+      <div class="evidence-grid">
+        <figure class="evidence"><h3>Before · report layout</h3><img class="table-exhibit" src="assets/portfolio/bow-valley-before.webp" width="880" height="340" alt="Synthetic wide report. January and February sit in separate columns. February is missing for Sample site B." loading="lazy"><details class="table-transcript"><summary>View as a text table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Project</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Sample site A</td><td>1,250</td><td>1,480</td><td></td></tr><tr><td>Sample site B</td><td>940</td><td>—</td><td>Feb unavailable</td></tr></tbody></table></div></details><figcaption>Illustrative values and labels. The example represents the transformation of a wide performance report.</figcaption></figure>
+        <figure class="evidence"><h3>After · one row per site and month</h3><img class="table-exhibit" src="assets/portfolio/bow-valley-after.webp" width="880" height="340" alt="Synthetic standardized table. Each site and month occupies a separate row, and the missing month is flagged." loading="lazy"><details class="table-transcript"><summary>View as a text table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Site</th><th scope="col">Period</th><th scope="col">Energy (kWh)</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Sample A</td><td>2024-01</td><td>1,250</td><td>Reported</td></tr><tr><td>Sample A</td><td>2024-02</td><td>1,480</td><td>Reported</td></tr><tr><td>Sample B</td><td>2024-01</td><td>940</td><td>Reported</td></tr><tr><td>Sample B</td><td>2024-02</td><td>—</td><td>Missing</td></tr></tbody></table></div></details><figcaption>Synthetic example of a tidy output. A missing reading stays missing.</figcaption></figure>
+      </div></section>
+      <section class="story-section"><h2>Combining PVDAQ systems</h2>
+      <p>I screened five public systems during source selection. In the 2019 records I reviewed, the Michigan series had 348 daily observations. The Vermont series covered only part of the year, which made it a poor choice for a full-year comparison. I used coverage and measurement quality alongside climate and system size to assess candidates.</p>
+      <p>I pulled multiple public series with different reporting intervals. I checked what each field represented, aligned dates, and used a common daily energy schema. An interval energy series can be summed into daily kWh. A power series needs its time interval accounted for before it can represent energy.</p>
+      <figure class="evidence"><h3>How different inputs become comparable</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Input</th><th scope="col">Transformation</th><th scope="col">Output</th></tr></thead><tbody><tr><td>System A · interval energy</td><td>Sum energy within each day</td><td>System ID, date, energy (kWh)</td></tr><tr><td>System B · daily energy</td><td>Normalize dates and units</td><td>System ID, date, energy (kWh)</td></tr><tr><td>Daily weather</td><td>Align to the site and reporting day</td><td>Weather features for the model</td></tr></tbody></table></div>
+      <figcaption>Recreated workflow. System labels are illustrative.</figcaption></figure>
+      <figure class="evidence evidence-next"><h3>Unified daily table · example rows</h3><div class="table-wrap"><table><thead><tr><th scope="col">System ID</th><th scope="col">Date</th><th scope="col">Energy (kWh)</th><th scope="col">Input cadence</th></tr></thead><tbody><tr><td>Sample A</td><td>2019-07-24</td><td>112.6</td><td>15-minute</td></tr><tr><td>Sample A</td><td>2019-07-25</td><td>105.2</td><td>15-minute</td></tr><tr><td>Sample B</td><td>2019-07-24</td><td>97.3</td><td>Daily</td></tr><tr><td>Sample B</td><td>2019-07-25</td><td>—</td><td>Daily</td></tr></tbody></table></div><figcaption>Synthetic records show the shared grain and how missing output can be represented.</figcaption></figure></section>
+      <section class="story-section"><h2>What the dashboard communicates</h2>
+      <p>Our team built a dashboard so users could compare historical generation with a forecast when evaluating an investment. The client plans to use it on its website. The connection between the model and the investment decision is the energy estimate in kWh, which can feed the financial assumptions.</p>
+      <figure class="evidence"><h3>Illustrative dashboard view</h3>
+      <p class="evidence-caption">Monthly generation · synthetic example</p>
+      <div class="comparison-series" aria-hidden="true"><div><b>Jun</b><i style="--size:71%"></i><i style="--size:75%"></i></div><div><b>Jul</b><i style="--size:89%"></i><i style="--size:86%"></i></div><div><b>Aug</b><i style="--size:79%"></i><i style="--size:82%"></i></div></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Month</th><th scope="col">Historical (kWh)</th><th scope="col">Forecast (kWh)</th></tr></thead><tbody><tr><td>June</td><td>7,100</td><td>7,500</td></tr><tr><td>July</td><td>8,900</td><td>8,600</td></tr><tr><td>August</td><td>7,900</td><td>8,200</td></tr></tbody></table></div>
+      <figcaption>Blue represents historical energy and purple represents forecast energy. This sample presents the comparison concept with invented values.</figcaption></figure></section>
+      <section class="story-section"><h2>Limits I’d explain to a client</h2><p>External sites can differ in climate, equipment and reporting coverage. A gap, an estimated reading, and a true zero mean different things. I’d test on later periods with local measured data and show forecast error alongside the estimate before using it to assess a new site.</p>
+      <p>Client reports, project-level figures, and the internal dashboard stay private. The exhibits above recreate the workflow with synthetic data.</p></section>
+</div>
+
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="shell">
+      <div class="footer-main">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s connect</h2>
+          <p>Based in Edmonton, Alberta.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="mailto:osaretincontact@gmail.com">Email me</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/osaretin-ogbebor-117a4a26a/">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/osaretinogb">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 Osaretin Ogbebor</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

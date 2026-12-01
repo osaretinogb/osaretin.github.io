@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e1a">
+  <meta name="description" content="Identifying vehicles at risk of missing a subsequent service visit so a dealership can prioritize outreach.">
+  <title>GoAuto service retention | Osaretin Ogbebor</title>
+  <link rel="stylesheet" href="assets/portfolio/site.css?v=4">
+  <link rel="stylesheet" href="assets/portfolio/editorial.css">
+  <script src="assets/portfolio/waves.js" defer></script>
+</head>
+<body>
+  <canvas class="ambient-waves" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="index.html" aria-label="Osaretin Ogbebor, home"><span class="monogram" aria-hidden="true">OO</span><span>Osaretin Ogbebor</span></a>
+      <nav aria-label="Main navigation"><a href="index.html#featured-projects" aria-current="page">Projects</a><a href="about.html">About</a><a href="about.html#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <button class="motion-control" type="button" hidden>Pause motion</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section class="case-banner"><div class="shell">
+      <a class="back-link" href="index.html#featured-projects">Featured projects</a>
+      <p class="eyebrow">Industry coursework · 2026</p><h1>GoAuto service retention</h1><p class="case-lede">Identifying vehicles at risk of missing a subsequent service visit so a dealership can prioritize outreach.</p>
+      <dl class="case-meta"><div><dt>My role</dt><dd>Exploratory analysis, feature selection, and task coordination</dd></div><div><dt>Test design</dt><dd>Hold out whole vehicles</dd></div><div><dt>Key result</dt><dd>51.7% non-return recall in the documented Random Forest run</dd></div></dl>
+    </div></section>
+    <div class="shell case-body">
+      <section class="story-section"><h2>From a business question to a training label</h2><p>The team needed a way to identify which vehicles might fail to return for service. I used service history to frame the question around whether the same vehicle appeared again in the available records. I explored the data and decided which features we would use for model training.</p></section>
+      <section class="story-section"><h2>What changed in the data</h2><p>I wanted the inputs to describe the customer’s service history at the time of a visit. For example, a service date is more useful alongside how long it has been since the last visit.</p>
+      <figure class="evidence"><h3>From source fields to model inputs</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Source fields</th><th scope="col">Engineered feature</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Service year, vehicle year</td><td>Vehicle age at service</td><td>2024 − 2018 = 6 years</td></tr><tr><td>Service date, sale date</td><td>Days since purchase</td><td>2024-04-01 − 2023-04-01 = 366 days</td></tr><tr><td>Ordered visit dates for the same vehicle</td><td>Days since last service</td><td>2024-04-01 − 2023-12-31 = 92 days</td></tr><tr><td>Ordered visit history</td><td>Service number</td><td>Third recorded visit → 3</td></tr></tbody></table></div>
+      <figcaption>Example values are synthetic. Feature definitions come from the exploratory notebook.</figcaption></figure>
+      <p class="evidence-link"><a class="text-link" href="https://github.com/osaretinogb/PortfolioProjects/blob/main/EDA_for_Automotive_Service_Business_Use_Case_Part_1.ipynb">View the feature engineering notebook</a></p></section>
+      <section class="story-section"><h2>What the result means for outreach</h2>
+      <p>The team compared models using a split that kept each vehicle entirely in training or testing. In the documented Random Forest run, strong overall accuracy still meant the model missed nearly half of the non-return cases. I’d use the dealership’s outreach capacity to pick a cutoff and then measure whether reminders actually improve return rates.</p>
+      <figure class="evidence"><h3>Random Forest · held-out vehicles</h3><div class="metric-bars" aria-hidden="true"><div><span>Overall accuracy</span><i style="--size:83.3%"></i><b>83.3%</b></div><div><span>Non-return recall</span><i style="--size:51.7%"></i><b>51.7%</b></div><div><span>Non-return precision</span><i style="--size:65.9%"></i><b>65.9%</b></div></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Metric</th><th scope="col">Result</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Overall accuracy</td><td>83.3%</td><td>Share of predictions that were correct</td></tr><tr><td>Non-return recall</td><td>51.7%</td><td>Share of non-return records the model found</td></tr><tr><td>Non-return precision</td><td>65.9%</td><td>Share of non-return flags that were correct</td></tr></tbody></table></div>
+      <figcaption>Aggregate results from the public model-development notebook. These figures describe one test run.</figcaption></figure>
+      <p class="evidence-link"><a class="text-link" href="https://github.com/osaretinogb/PortfolioProjects/blob/main/ML_Dev_of_Automotive_Service_Business.ipynb">View the model evaluation notebook</a></p></section>
+      <section class="story-section"><h2>How I kept the team involved</h2>
+      <p>I helped divide the work in Jira so everyone had a piece they could own. I documented the handoff into containerization, worked on the API and request validation, and handled a Cloud Run deployment task. Teammates owned API testing, build and registry setup, and deployment checks.</p>
+      <figure class="evidence"><h3>How the deployment work was shared</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Workstream</th><th scope="col">Ownership</th></tr></thead><tbody><tr><td>Prediction API, request validation, deployment handoff</td><td>My responsibilities</td></tr><tr><td>API tests and deployment checks</td><td>Teammate responsibilities</td></tr><tr><td>Container image publishing and registry setup</td><td>Teammate responsibilities</td></tr></tbody></table></div>
+      <figcaption>Summary of task ownership from the project’s Jira board. Internal issue links and teammate details are omitted.</figcaption></figure></section>
+      <section class="story-section"><h2>What I’d validate next</h2><p>A record marked as non-returning may simply belong to a customer who hasn’t had time to return yet. I’d agree on a return window with the business, evaluate on newer observations, and check errors by relevant groups such as service history and distance before using the model for outreach.</p></section>
+</div>
+
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="shell">
+      <div class="footer-main">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s connect</h2>
+          <p>Based in Edmonton, Alberta.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="mailto:osaretincontact@gmail.com">Email me</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/osaretin-ogbebor-117a4a26a/">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/osaretinogb">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 Osaretin Ogbebor</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
